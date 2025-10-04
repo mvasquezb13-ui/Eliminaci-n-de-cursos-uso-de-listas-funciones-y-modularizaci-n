@@ -29,22 +29,12 @@ def menu():
             calcular_promedio()
         elif opcion == '4':
             contar_aprobados()
-        elif opcion == '5':
-            buscar_lineal()
         elif opcion == '6':
             actualizar_nota()
         elif opcion == '7':
             eliminar_curso()
-        elif opcion == '8':
-            ordenar_por_nota()
-        elif opcion == '9':
-            ordenar_por_nombre()
         elif opcion == '10':
             buscar_binaria()
-        elif opcion == '11':
-            simular_cola()
-        elif opcion == '12':
-            mostrar_historial()
         elif opcion == '13':
             print(" Gracias por usar el sistema. ¡Hasta pronto!")
             break
@@ -129,23 +119,6 @@ def eliminar_curso():
             return
     print(" Curso no encontrado.")
 
-def ordenar_por_nota():
-    for i in range(len(cursos)):
-        for j in range(len(cursos) - i - 1):
-            if cursos[j]["nota"] > cursos[j + 1]["nota"]:
-                cursos[j], cursos[j + 1] = cursos[j + 1], cursos[j]
-    print(" Cursos ordenados por nota (burbuja).")
-
-def ordenar_por_nombre():
-    for i in range(1, len(cursos)):
-        actual = cursos[i]
-        j = i - 1
-        while j >= 0 and cursos[j]["nombre"].lower() > actual["nombre"].lower():
-            cursos[j + 1] = cursos[j]
-            j -= 1
-        cursos[j + 1] = actual
-    print(" Cursos ordenados por nombre (inserción).")
-
 def buscar_binaria():
     ordenar_por_nombre()
     nombre = input("Ingrese el nombre del curso: ").strip().lower()
@@ -160,22 +133,5 @@ def buscar_binaria():
         else:
             der = mid - 1
     print(" Curso no encontrado.")
-
-def simular_cola():
-    nombre = input("Ingrese el nombre del curso para revisión: ").strip()
-    solicitudes.append(nombre)
-    print(f" Solicitud agregada para '{nombre}'")
-    print(" Procesando solicitudes...")
-    while solicitudes:
-        print(f" Revisando curso: {solicitudes.pop(0)}")
-
-def mostrar_historial():
-    if not historial:
-        print(" No hay historial de cambios.")
-    else:
-        print(" Historial de cambios:")
-        for cambio in reversed(historial):
-            print(f"- {cambio}")
-
 
 menu()
